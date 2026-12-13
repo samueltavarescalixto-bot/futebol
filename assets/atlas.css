@@ -1,4 +1,4 @@
-#hub section{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5vw;width:min(1360px,100%);height:min(620px,70vh)}
+#hub section{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5vw;width:min(1360px,100%);height:min(620px,70vh)}
 #hub header{width:min(1360px,100%)}
 #hub a div{padding:clamp(16px,2.2vw,31px)}
 #hub h1{font-size:clamp(37px,4.9vw,72px)}
@@ -6,7 +6,7 @@
 #hub #atlas{--accent:#ffd26f;background-image:url(/atlas.jpg)}
 #hub #atlas:before{background:linear-gradient(transparent 5%,#0b19203b 36%,#08152ef2 85%)}
 @media(orientation:portrait){
- #hub section{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(174px,1fr));min-height:555px;height:auto}
+ #hub section{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(190px,1fr));min-height:400px;height:auto}
  #hub a div{padding:16px}
  #hub h1{font-size:clamp(37px,9vw,56px)}
  #hub p{font-size:14px;min-height:0}#hub strong{bottom:39px}
@@ -47,7 +47,7 @@
 .forces.team1{padding: .5cqw 1.33cqw .5cqw 3cqw;justify-content:flex-end}
 .forces b{font-weight:400}
 .forces small{font:1.78cqw Turbo;letter-spacing:.05cqw}
-#versus{font:3.35cqw/1 Turbo;padding:1.1cqw 1.58cqw;z-index:1;margin:0 -1.8cqw;min-width:6cqw;text-align:center}
+#versus{text-align:center;white-space:nowrap;font:3.35cqw/1 Turbo;padding:1.1cqw 1.58cqw;z-index:1;margin:0 -1.8cqw;min-width:6cqw}
 #countIn{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);font:12cqw Turbo;filter:drop-shadow(0 .66cqw 0 #072848);color:#fff;-webkit-text-stroke:.36cqw #0b3d70;pointer-events:none}
 #dragHint,#offline{position:absolute;bottom:1.15cqw;left:50%;transform:translateX(-50%);font:1.88cqw Barlow;text-align:center;padding:.62cqw 1.9cqw;white-space:nowrap;pointer-events:none}
 #offline{background:#ae3715}
@@ -81,6 +81,7 @@
  #cardA button,#cardA input{height:40px;font-size:19px;margin:8px auto 3px}
  #cardA h2{font-size:27px}
 }
+
 
 
 

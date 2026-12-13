@@ -2,10 +2,10 @@ import {createServer} from 'node:http'
 import {DatabaseSync} from 'node:sqlite'
 import {readFileSync} from 'node:fs'
 import * as atlas from './atlas.ts'
-import * as nova from './nova.ts'
+
 import * as duelo from './duelo.ts'
 const sql=new DatabaseSync('dupla.sqlite')
-for(const name of ['0001_duels','0002_nova','0003_atlas']){
+for(const name of ['0001_duels','0003_atlas']){
  const schema=readFileSync(new URL('./'+name+'.sql',import.meta.url),'utf8')
  sql.exec(schema.replace('CREATE TABLE ','CREATE TABLE IF NOT EXISTS '))
 }
@@ -24,7 +24,7 @@ const port=Number(process.env.PORT||4180)
 createServer(async(req,res)=>{
  try{
  const url=new URL(req.url,'http://127.0.0.1:'+port)
- const api=url.pathname==='/api/atlas'?atlas:url.pathname==='/api/nova'?nova:url.pathname==='/api/duelo'?duelo:null
+ const api=url.pathname==='/api/atlas'?atlas:url.pathname==='/api/duelo'?duelo:null
  if(api&&['POST','OPTIONS'].includes(req.method)){
  let raw=''
  for await(const chunk of req){raw+=chunk;if(raw.length>8192){res.writeHead(413);res.end();return}}
@@ -38,4 +38,5 @@ createServer(async(req,res)=>{
  res.writeHead(200,{'Content-Type':types[ext]});res.end(body)
  }catch{res.writeHead(404);res.end()}
 }).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port))
+
 
