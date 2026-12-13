@@ -1,0 +1,10 @@
+{
+  "name":"dupla-play",
+  "version":"2.0.0",
+  "type":"module",
+  "private":true,
+  "engines":{"node":">=24"},
+  "scripts":{"build":"node build.mjs","start":"node server/local.mjs","test":"node --test test/*.test.js"},
+  "dependencies":{"three":"0.175.0"},
+  "devDependencies":{"esbuild":"0.28.2"}
+}
