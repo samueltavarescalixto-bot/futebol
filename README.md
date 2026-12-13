@@ -2,6 +2,10 @@
 
 [Jogar no navegador](https://samueltavarescalixto-bot.github.io/futebol/)
 
+## [Atlas • Domínio dos Mares](https://samueltavarescalixto-bot.github.io/futebol/?jogo=atlas)
+
+Escolha jogar online por convite, contra a IA ou com outra pessoa no mesmo aparelho. Cada turno tem quatro ações para recrutar soldados, conquistar regiões, fortalecer defesas e investir em quatro áreas de evolução. Minas e continentes completos aumentam a renda. Vença tomando a capital rival ou controlando 18 dos 30 territórios. Após 20 rodadas, vence quem controlar mais regiões. As salas expiram após 24 horas sem jogadas.
+
 ## Curva FC
 
 Treino e duelos com cinco ataques por pessoa. Escolha faltas, pênaltis, cabeceios ou uma série mista. A linha laranja avisa quando a bola vai encontrar a barreira, a trave ou passar fora. Ajuste força e curva, prepare o movimento e toque na faixa verde. No gol, toque diretamente onde pretende defender ou use um dos seis botões. A sala dá 45 segundos para iniciar e enviar a defesa.
@@ -14,11 +18,11 @@ No celular, mova pelo controle esquerdo e arraste a tela para olhar ao redor. H�
 
 ## Partidas online
 
-Abra um dos jogos, crie uma sala e envie o convite. Abra o link em um segundo aparelho ou perfil de navegador e clique em Entrar. As salas expiram após uma hora sem atividade.
+Abra um dos jogos, crie uma sala e envie o convite. Abra o link em um segundo aparelho ou perfil de navegador e clique em Entrar. No Atlas, as salas expiram após 24 horas sem jogadas. Nos outros jogos, o prazo é de uma hora sem atividade.
 
 ## Desenvolvimento
 
-Use Node.js 24 ou superior. O comando de início serve os arquivos de `docs/` e as duas APIs locais, com SQLite.
+Use Node.js 24 ou superior. O comando de início serve os arquivos de `docs/` e as três APIs locais, com SQLite.
 
 ```sh
 npm ci
@@ -48,3 +52,5 @@ Materiais da [Poly Haven](https://polyhaven.com/license), distribuídos sob CC0.
 - [red_brick_03](https://polyhaven.com/a/red_brick_03)
 - [rusty_metal_04](https://polyhaven.com/a/rusty_metal_04)
 - [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks)
+
+
