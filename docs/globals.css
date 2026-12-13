@@ -358,7 +358,8 @@ main.busy:not(.active) #online{display:flex!important}
 .atlas .number.team2{font-size:1.97cqw}
 .atlas .number.lit{outline:.38cqw solid #ffd342;z-index:2}
 .atlas .number.floating{display:none;width:max-content;font-size:1.85cqw;padding:.46cqw 1.2cqw;z-index:5;background:#092b56;box-shadow:none}
-.atlas .march{font-size:1.7cqw;min-width:2.6cqw;padding:.2cqw .4cqw;z-index:3}
+.atlas .march{display:flex;align-items:center;justify-content:center;gap:.34cqw;font-size:1.88cqw;min-width:3.6cqw;padding:.23cqw .52cqw;z-index:3}
+.atlas .march:after{content:'';height:1.26cqw;width:1.22cqw;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%,23% 50%);transform:rotate(var(--heading))}
 #dash{height:7.6cqw;position:absolute;top:.72cqw;left:1.3cqw;right:1.3cqw;display:flex;justify-content:center;align-items:center;pointer-events:none}
 #dash button,#versus,#offline,#dragHint{background:linear-gradient(#174675,#092953);border:.24cqw solid #fff;border-radius:5cqw;color:white;box-shadow:0 .36cqw #0c376d,0 .57cqw 1.05cqw #0027604d}
 #dash button{position:absolute;left:0;width:5.3cqw;height:5.3cqw;font-size:2cqw;padding:0;cursor:pointer}
@@ -402,5 +403,6 @@ main.busy:not(.active) #online{display:flex!important}
  #cardA button,#cardA input{height:40px;font-size:19px;margin:8px auto 3px}
  #cardA h2{font-size:27px}
 }
+
 
 

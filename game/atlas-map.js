@@ -1,6 +1,9 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {regions,size} from './dominion.js'
+// The server can assign a predicted sequence number to the other player.
+// Reuse a formation only when its team, route and headcount still match.
+export const marchKey=({id,side,from,to,num})=>[side,id,from,to,num].join(':')
 const team=[0x1273ff,0xfa3023,0x565b59]
 let seed=28
 const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
@@ -261,24 +264,31 @@ export function mapView(el,send,frame){
  }
  }
  function marching(){
- for(const [id,p] of air)if(!state.moves.some(m=>m.id===id)){
+ const active=new Set(state.moves.map(marchKey))
+ for(const [id,p] of air)if(!active.has(id)){
  scene.remove(p.root);p.a.remove();air.delete(id)
  }
  for(const m of state.moves){
- if(!air.has(m.id)){
+ const key=marchKey(m)
+ if(!air.has(key)){
  const root=group(scene),a=tag('march team'+m.side)
  a.textContent=m.num
+ a.setAttribute('aria-label',(m.side?'Vermelho':'Azul')+' · '+m.num+' soldados')
+ a.style.setProperty('--heading',Math.atan2(regions[m.to][1]-regions[m.from][1],regions[m.to][0]-regions[m.from][0])+'rad')
  const count=Math.min(6,Math.ceil(m.num/4))
  for(let j=0;j<count;j++){
  const o=soldiers[m.side].clone()
  o.scale.setScalar(1.86);root.add(o)
  }
- air.set(m.id,{root,a})
+ air.set(key,{root,a})
  }
- const {root,a}=air.get(m.id),[x,y]=regions[m.from],[u,v]=regions[m.to]
+ const {root,a}=air.get(key),[x,y]=regions[m.from],[u,v]=regions[m.to]
  const fac=Math.max(0,Math.min(1,(state.now-m.depart)/(m.arrive-m.depart)))
- const px=x+(u-x)*fac,py=y+(v-y)*fac
- label(a,px,py-4.7)
+ // Separate head-on marches visually without changing their arrival times.
+ const bend=Math.sin(fac*Math.PI)*Math.min(2.2,Math.hypot(u-x,v-y)*.07)
+ const dir=Math.atan2(v-y,u-x)
+ const px=x+(u-x)*fac-Math.sin(dir)*bend,py=y+(v-y)*fac+Math.cos(dir)*bend
+ label(a,px,py+(Math.min(y,v)<23?3.15:-5.9))
  const ang=Math.atan2(u-x,(v-y)/ratio)
  place(root,px,py,1.8);root.rotation.y=ang
  root.children.forEach((o,k)=>{
@@ -350,6 +360,8 @@ export function mapView(el,send,frame){
  requestAnimationFrame(tick)
  return {update,hint,stop}
 }
+
+
 
 
 

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {regions,newMatch,dispatch,advance,period,score,cpu} from '../game/dominion.js'
+import {marchKey} from '../game/atlas-map.js'
 const match=()=>{const g=newMatch();advance(g,0);return g}
 test('Atlas • mapa e forças iniciais equilibradas',()=>{
  const g=match()
@@ -57,4 +58,30 @@ test('Atlas • a IA consegue vencer uma equipe inativa',()=>{
  const g=match()
  for(let i=1;i<=300&&g.won===-1;i++){advance(g,i*3000);cpu(g)}
  assert.equal(g.won,1)
+})
+
+
+test('Atlas • marchas simultâneas preservam a cor e o número após a sincronização',()=>{
+ const blue=match(),red=match(),server=match()
+ dispatch(blue,0,2,21)
+ dispatch(red,1,17,1)
+ // The local predictions both start at sequence 1.
+ const a=blue.moves[0],b=red.moves[0]
+ assert.equal(a.id,b.id)
+ assert.notEqual(marchKey(a),marchKey(b))
+ for(const first of [0,1]){
+ const g=structuredClone(server)
+ const send=side=>side===0?dispatch(g,0,2,21):dispatch(g,1,17,1)
+ send(first);send(1-first)
+ for(const prediction of [a,b]){
+ const visuals=new Map([[marchKey(prediction),prediction]])
+ for(const order of g.moves){
+ const shown=visuals.get(marchKey(order))??order
+ assert.equal(shown.side,order.side)
+ assert.equal(shown.num,order.num)
+ }
+ }
+ }
+ assert.notEqual(marchKey(a),marchKey({...a,side:1}))
+ assert.notEqual(marchKey(a),marchKey({...a,num:a.num+1}))
 })
