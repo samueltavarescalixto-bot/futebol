@@ -65,6 +65,12 @@ export function gameView(){
  s=aim
  const at=curve(n,s,1);at[1]=Math.max(.1,at[1])
  const [x,y]=project(at)
+ const {result}=shot(n,s)
+ const wallHit=result==='NA BARREIRA', warning=wallHit||['PRA FORA','NA TRAVE!','SEM FORÇA'].includes(result)
+ $('hint').textContent=wallHit?'Barreira · Ajuste a curva':warning?'Fora do alvo · Ajuste a mira':setup(n).d+' m · Arraste para mirar'
+ $('hint').style.color=warning?'#ffca80':'white'
+ $('reticle').style.borderColor=warning?'#ff922a':''
+ dots.forEach((m,i)=>m.material.color.set(warning?0xff982d:i>18?0xd6ff61:0xffffff))
  translucent(!def&&!anim&&(kind(n)===2?x<innerWidth*.31:x<innerWidth*.4&&innerHeight>innerWidth&&y>innerHeight*.23))
  $('reticle').style.left=x+'px';$('reticle').style.top=y+'px'
  for(let i=0;i<dots.length;i++){
@@ -158,6 +164,7 @@ export function gameView(){
  requestAnimationFrame(tick)
  return {init,play,block,update,fromScreen,wind:t=>{wind=t;translucent(false)}}
 }
+
 
 
 

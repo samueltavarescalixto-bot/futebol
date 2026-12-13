@@ -59,7 +59,7 @@ function close(){
 popup.oncancel=e=>{e.preventDefault();close()}
 $('close').onclick=close
 $('help').onclick=()=>{
- modalOpen('help','COMO JOGAR','<h2>ATAQUE</h2><p>Arraste para mirar e ajuste a força. Prepare o lance e toque quando a barra chegar ao verde. Mais força exige mais precisão.</p><h2>FALTAS E PÊNALTIS</h2><p>Use a curva para contornar a barreira ou passar entre as cabeças. No pênalti, a bola sai da marca de 11 metros.</p><h2>CABECEIO</h2><p>Peça o cruzamento e toque para cabecear na hora certa. Se errar o tempo, a bola passa direto.</p><h2>NO GOL</h2><p>Inicie a defesa e toque no canto do gol ou use os seis botões antes da barra acabar. Uma defesa precisa pode segurar a bola.</p><button class="primary" id="back">ENTENDI</button>')
+ modalOpen('help','COMO JOGAR','<h2>ATAQUE</h2><p>Arraste para mirar e ajuste a força. Prepare o lance e toque quando a barra chegar ao verde. Mire nos cantos. A linha laranja indica bloqueio ou chute para fora.</p><h2>FALTAS E PÊNALTIS</h2><p>Use a curva para contornar a barreira ou passar entre as cabeças. No pênalti, a bola sai da marca de 11 metros.</p><h2>CABECEIO</h2><p>Peça o cruzamento e toque para cabecear na hora certa. Se errar o tempo, a bola passa direto.</p><h2>NO GOL</h2><p>Inicie a defesa e toque no canto do gol ou use os seis botões antes da barra acabar. Uma defesa precisa pode segurar a bola.</p><button class="primary" id="back">ENTENDI</button>')
  $('back').onclick=hide
 }
 function phaseTo(p,msg=''){
@@ -98,11 +98,11 @@ function sliders(){
 function setupPlay(index,goalie){
  def=goalie;round=index
  n=stage(mode,index,seed)
- s={x:setup(n).k*.45,y:1.46,p:70,c:0}
+ s={x:kind(n)===0?-Math.sign(setup(n).w)*1.72:0,y:1.55,p:70,c:0}
  view.init(n,s,def)
  sliders();score()
  $('role').textContent=room?(def?'DEFENDA':'ATAQUE')+' · '+names[kind(n)]+' · '+(index+1)+'/5':mode===3?'MISTO · '+names[kind(n)]:''
- $('hint').innerHTML=icon('aim')+setup(n).d+' m · Arraste para mirar'
+ view.update(s)
  $('kick').innerHTML=icon('ball')+(kind(n)===2?'CRUZAR':'PREPARAR')
  $('curlName').textContent=kind(n)===2?'DESVIO':'CURVA'
  $('notice').innerHTML=''
@@ -163,7 +163,7 @@ function start(){
  audio();phaseTo('timing')
  const head=kind(n)===2,l=room?1:level
  sweet=.48+Math.random()*.19
- span=(head?1970:1510)-l*165-(s.p-60)*3
+ span=(head?2220:1870)-l*165-(s.p-60)*3
  $('instruction').textContent=head?'Cabeceie na faixa verde':'Toque na faixa verde'
  $('strike').textContent=head?'CABECEAR':'CHUTAR'
  $('sweet').style.width=precision(n,s.p,l)*200+'%'
@@ -377,6 +377,7 @@ const invite=url.searchParams.get('sala')
 reset()
 if(invite){url.searchParams.set('sala',invite);history.replaceState({},'',url);lobby(invite)}
 $('games').onclick=()=>location.assign(location.pathname)
+
 
 
 

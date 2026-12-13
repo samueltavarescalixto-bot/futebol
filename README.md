@@ -4,13 +4,13 @@
 
 ## Curva FC
 
-Treino e duelos com cinco ataques por pessoa. Escolha faltas, pênaltis, cabeceios ou uma série mista. Ajuste força e curva, prepare o movimento e toque na faixa verde. No gol, toque diretamente onde pretende defender ou use um dos seis botões. A sala dá 45 segundos para iniciar e enviar a defesa.
+Treino e duelos com cinco ataques por pessoa. Escolha faltas, pênaltis, cabeceios ou uma série mista. A linha laranja avisa quando a bola vai encontrar a barreira, a trave ou passar fora. Ajuste força e curva, prepare o movimento e toque na faixa verde. No gol, toque diretamente onde pretende defender ou use um dos seis botões. A sala dá 45 segundos para iniciar e enviar a defesa.
 
 ## Nova Duel
 
-Uma arena de tiro entre dois robôs. Mova pelo controle esquerdo. Segure o direito para disparar com mira automática ou arraste para mirar. Segure o escudo para bloquear dano. A armadura protege a vida quando o escudo está inativo. Troque de arma e compre melhorias entre rodadas. Quem vencer três rodadas ganha.
+Duelo em primeira pessoa para dois jogadores ou contra a IA. O Distrito 09 e o Porto Cinza se alternam. Escolha uma das três classes virtuais, Assalto, Escopeta e Sniper. O escudo recarrega quando está inativo. Use os créditos entre rodadas para melhorar o equipamento. Vence quem conquistar três rodadas.
 
-No computador, use WASD, mouse, espaço para disparar e Shift para ativar o escudo.
+No celular, mova pelo controle esquerdo e arraste a tela para olhar ao redor. Há botões para mirar, atirar, recarregar e ativar o escudo. No computador, use WASD, mouse, R e Shift. Esc libera o mouse.
 
 ## Partidas online
 
@@ -37,3 +37,14 @@ As rotas em `server/` são a versão portátil da lógica das salas. A hospedage
 
 As licenças do Three.js e das fontes Barlow estão em `assets/`.
 
+
+
+## Texturas
+
+Materiais da [Poly Haven](https://polyhaven.com/license), distribuídos sob CC0.
+
+- [aerial_asphalt_01](https://polyhaven.com/a/aerial_asphalt_01)
+- [concrete_wall_007](https://polyhaven.com/a/concrete_wall_007)
+- [red_brick_03](https://polyhaven.com/a/red_brick_03)
+- [rusty_metal_04](https://polyhaven.com/a/rusty_metal_04)
+- [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks)

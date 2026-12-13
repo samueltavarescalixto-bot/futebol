@@ -13,27 +13,32 @@ export function setup(n){
  return {d,w,k,b,j}
 }
 export const speed=(n,p)=>kind(n)===2?8.2+p*.131:12.5+p*.196
-export const lift=(n,p)=>(p-70)*[.022,.015,.017][kind(n)]
+export const lift=(n,p)=>(p-70)*[.015,.011,.013][kind(n)]
 export function curve(n,s,t){
  const {d,b}=setup(n), type=kind(n),bend=4*t*(1-t), secs=d/speed(n,s.p)
  const curv=[2.32,.58,.29][type]*s.c
- return [b*(1-t)+s.x*t+curv*bend,(type===2?2.17:.14)*(1-t)+(s.y+lift(n,s.p))*t+5.9*secs*secs*bend/4,d*(1-t)]
+ return [b*(1-t)+s.x*t+curv*bend,(type===2?2.17:.14)*(1-t)+(s.y+lift(n,s.p))*t+(type===0?7.65:4.9)*secs*secs*bend/4,d*(1-t)]
 }
 export function precision(n,p,level){
- return clamp(([.165,.115,.084][level]-(p-60)*.0013)*(kind(n)===2?.87:1),.048,.2)
+ return clamp(([.225,.165,.112][level]-(p-60)*.0011)*(kind(n)===2?.87:1),.048,.2)
 }
 export function strike(n,input,level=1){
  const {p,c,x,y}=input,delay=clamp(input.delay,-1,1)
  const miss=Math.max(0,Math.abs(delay)-precision(n,p,level)*2)
- const bias=Math.sign(delay)*miss*(.74+p/105+Math.abs(c)*.38)
- return {p,c,x:x+bias*1.64,y:y+bias*(delay>0?1.14:.91),delay,whiff:kind(n)===2&&Math.abs(delay)>.53}
+ const bias=Math.sign(delay)*miss**1.38*(.72+p/125+Math.abs(c)*.28)
+ return {p,c,x:x+bias*1.64,y:y+bias*(delay>0?1.14:.91),delay,whiff:kind(n)===2&&Math.abs(delay)>.72}
 }
 export function bot(n,s,level,r=Math.random){
  const [x,y]=curve(n,s,1),{k,d}=setup(n)
- const reach=clamp(2.22+(d-16)*.052-(s.p-64)*.019+level*.32,1.25,3.38)
- const noise=1.25-level*.36
- const readBack=(r() < [.21,.11,.045][level] ? -1:1)
- return {x:k+clamp((x-k)*readBack-2*noise*(r()-.5)+s.c*(kind(n)===0?.85:.26),-reach,reach),y:clamp(y+(r()-.5)*noise*1.95,.42,2),late:false}
+ // Travel after the first reaction. A penalty forces an early commitment.
+ const flight=d/speed(n,s.p),type=kind(n),reaction=[.34,.29,.22][level]
+ const read=type===1?r()<[.42,.51,.61][level]:r()<[.72,.84,.93][level]
+ const anticipation=type===1?.36:type===2?.232:0
+ const reach=clamp(.18+(type!==0?.17:0)+Math.max(0,flight-reaction+anticipation)*[2.8,3.14,3.6][level],.24,2.88)
+ const noise=[.92,.62,.33][level]
+ const target=(read?1:-1)*(x-k)+s.c*(type===0?1.18:.34)+(r()-.5)*noise
+ const high=clamp(1.08+(y-1.08)*(type===1?.43:.74)+(r()-.5)*noise,.4,1.95)
+ return {x:k+clamp(target,-reach,reach),y:high,late:false}
 }
 export function computerShot(n,level){
  for(let i=0;i<22;i++){
@@ -55,8 +60,8 @@ export function shot(n,s,guard=s.guard){
  })
  const defend=guard||{x:k,y:1,late:true}
  const dive=defend.late?0:clamp(defend.x-k,-3.35,3.35),high=defend.late?1:defend.y
- const reach=1.44-(s.p-50)*.0065
- const dist=Math.hypot((x-k-dive)/reach,(y-high)/1.03)
+ const reach=1.12-(s.p-50)*.0055
+ const dist=Math.hypot((x-k-dive)/reach,(y-high)/.89)
  const caught=!defend.late&&dist<.50&&s.p<80
  let end=1,result='GOL!'
  if(s.whiff)result='FUROU!'
@@ -71,5 +76,7 @@ export function resolve(n,s,guard){
  const {result}=shot(n,s,guard)
  return {...s,guard,n,result,goal:result==='GOL!'}
 }
+
+
 
 

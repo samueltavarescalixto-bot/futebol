@@ -146,7 +146,7 @@ main.busy:not(.active) #online{display:flex!important}
 #hub a:hover{transform:translateY(-4px);border-color:white}
 #hub a:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 26%,#08132966 51%,#0b1128f7 90%);z-index:-1}
 #hub #soc{background-position:21% center;background-image:url(/curva.jpg);--accent:var(--lime)}
-#hub #nova{background-image:url(/nova.jpg);--accent:var(--cyan)}
+#hub #nova{background-image:url(/nova.jpg?v=3);--accent:var(--cyan)}
 #hub #nova:before{background:linear-gradient(transparent 27%,#1a0c294a 40%,#130f30f5 88%)}
 #hub a div{padding:clamp(21px,3vw,46px);width:100%}
 #hub h1{font:clamp(46px,6.6vw,96px)/.99 Turbo;margin:8px 0 10px;letter-spacing:-1px;text-shadow:0 4px 8px #05061988}
@@ -219,6 +219,103 @@ main.busy:not(.active) #online{display:flex!important}
  #items{grid-template-columns:repeat(4,1fr);margin:4px 0}#items .item{font-size:17px;height:72px;padding:5px;gap:1px}
  #items small{font-size:12px}#items b{font-size:16px}#panel .sub{height:25px}
 }
+
+
+
+/* NOVA DUEL */
+.fps{background:#252824;isolation:isolate;--cyan:#ffca55;--rose:#ff754c}
+.fps #field{inset:0;transform:none;width:100%;height:100%;box-shadow:none;border:none;cursor:crosshair}
+#visor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#vignette,#scope{position:absolute;inset:0}
+#vignette{background:radial-gradient(ellipse at center,transparent 54%,#11151d6e)}
+#vignette.guard{box-shadow:inset 0 0 65px #0ae9ffce}
+#vignette.hurt{box-shadow:inset 0 0 90px #ff3515dd}
+#scope{background:radial-gradient(circle closest-side,transparent 0 82%,#080c11ad 86%,#16191c 87%,#06090f 90%);display:grid;place-items:center}
+#scope:before,#scope:after{content:'';background:#08090a;width:82vmin;height:2px;position:absolute}
+#scope:after{rotate:90deg}
+#cross,#op,#tutorial,#location,#feedback,#weapon,#locator{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-shadow:0 2px 4px #111;font:18px Turbo;color:white;text-align:center}
+#op{font-size:11px;color:#ff5b31;filter:drop-shadow(0 0 2px #321509)}
+#cross{width:31px;height:31px;display:grid;place-items:center;filter:drop-shadow(0 1px 1px #111)}
+#cross.wide{width:55px;height:55px;border:2px solid #fff8;border-radius:50%}
+#cross:before,#cross:after{content:'';position:absolute;width:100%;height:2px;background:linear-gradient(to right,#fff 27%,transparent 27% 73%,#fff 73%)}
+#cross:after{rotate:90deg}
+#cross b{width:4px;height:4px;background:#ff6236;border-radius:50%}
+#cross.hit{rotate:45deg;transform-origin:0 0;filter:drop-shadow(0 0 3px red)}
+#tutorial,#location{top:auto;bottom:21%;background:#111722b5;border-radius:5px;padding:7px 13px;white-space:nowrap;font:14px Barlow}
+#location{bottom:auto;top:84px;font:15px Turbo;letter-spacing:1.2px;text-transform:uppercase}
+#feedback{top:60%;font:17px Turbo;color:#ffdc80}
+#locator{margin:-48px;transform:none;width:96px;height:96px}
+#locator:after{content:'';position:absolute;top:0;left:41px;width:14px;height:8px;background:#ff7638;clip-path:polygon(50% 0%,100% 100%,0% 100%);filter:drop-shadow(0 0 3px black)}
+#weapon{top:auto;bottom:max(env(safe-area-inset-bottom),4vh);transform:translateX(-50%);background:linear-gradient(90deg,#101820eb,#10182088);padding:7px 24px;border-left:4px solid var(--cyan);font:30px/1 Turbo}
+#weapon span{font-size:19px;color:#e8d6b9}
+#weapon small{display:block;color:var(--cyan);font:14px Turbo;letter-spacing:1.4px}
+.fps #bar{top:max(env(safe-area-inset-top),10px);background:#0d1620d9;border:1px solid #ffffff47;border-radius:10px;max-width:780px;width:94%;padding:5px 12px;z-index:2;gap:12px}
+.fps #bar i+i{color:#5ddbec}
+.fps #bar button{background:#ffffff0f;box-shadow:none;border-radius:6px}
+.fps #hud0,.fps #hud1{flex:1;width:auto}
+.fps #overlay{background:linear-gradient(90deg,#0d131bce,#090d1566);backdrop-filter:blur(3px)}
+.fps #panel{background:linear-gradient(145deg,#212c36f7,#111922fc 80%);border-radius:15px;box-shadow:0 15px 55px #0509148a,inset 0 3px var(--cyan)}
+.fps #panel button,.fps #panel input{background:#27313b;border-radius:7px}
+.fps #panel button.primary{background:linear-gradient(160deg,#ffdf81,#ffb129);border-color:#ffdb77;box-shadow:inset 0 -3px #d69522}
+.fps #panel button.sub{background:none}
+.fps #panel .chosen{background:#534331;border-color:#ffca55}
+.fps #items b{font-size:16px;letter-spacing:1px}
+.fps #items.gun-list{grid-template-columns:1fr}
+.fps #items.gun-list button{height:67px;text-transform:uppercase;font-size:22px}
+.fps #items.gun-list small{text-transform:none;margin-top:3px}
+.fps #panel .tabs button{height:38px}
+.fps #panel p{font-size:15px;margin:12px 0;color:#e4e6eb}
+.fps #panel .small{font-size:13px}
+.fps #sticks{width:auto;max-width:initial;left:max(4.8vw,env(safe-area-inset-left));right:max(4.8vw,env(safe-area-inset-right));bottom:max(10vh,env(safe-area-inset-bottom));z-index:2}
+.fps .stick,.fps #shield,.fps #ads,.fps #reload{position:relative;display:grid;place-items:center;background:#11192391;border-radius:50%;border:2px solid #fff9;color:white;text-shadow:0 1px 2px #111;touch-action:none;pointer-events:auto;box-shadow:inset 0 0 14px #0b0b0c44,0 2px 5px #1112}
+.fps .stick{--d:clamp(90px,20vmin,134px)}
+.fps .stick b{background:#efefeff0;border:3px solid #fff8;box-shadow:0 3px 10px #1117}
+.fps #fire{background:#46280e90;border-color:#ffdd8f;--d:clamp(80px,18vmin,112px)}
+.fps #fire b{background:radial-gradient(circle,#ffc44f 0 15%,transparent 17%);border:3px solid #ffcc70;box-shadow:none}
+.fps #shield,.fps #ads,.fps #reload{position:absolute;top:50%;transform:translateY(-50%);width:clamp(54px,11vmin,72px);height:clamp(54px,11vmin,72px);font-size:16px}
+.fps #shield{left:0;top:-54%}
+.fps #ads{right:0;top:-54%}
+.fps #reload{right:clamp(90px,21vmin,135px);top:4%;font-size:25px}
+.fps #shield.on,.fps #ads.on{background:#ffc044e6;color:#131d26;text-shadow:none}
+.fps #result{background:#111920e3;border-radius:10px}
+@media(orientation:portrait){
+ .fps #bar{gap:6px;padding:6px;width:97%}
+ .fps #location{top:79px}
+ .fps #weapon{bottom:9vh;font-size:24px;padding:6px 14px}
+ .fps #reload{top:-45%;right:18vw}
+ .fps #tutorial{bottom:33%;white-space:normal;width:200px}
+ .fps #shield{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .fps #bar{top:6px;max-width:560px;padding:4px 9px}
+ .fps #versus{font-size:19px}.fps #versus small{font-size:12px}
+ .fps #location{top:67px;font-size:13px;padding:4px 8px}
+ .fps #tutorial{bottom:16%}
+ .fps #weapon{font-size:21px;bottom:2.5vh}
+ .fps #panel p{font-size:14px;margin:5px 0}
+ .fps #items.gun-list{grid-template-columns:repeat(3,1fr)}
+ .fps #items.gun-list button{height:67px;font-size:19px;justify-content:center}
+ .fps #items.gun-list b{display:none}
+ .fps #items.gun-list small{font-size:13px}
+ .fps #panel .tabs button{height:32px}
+}
+@media(pointer:fine) and (min-width:980px){
+ .fps #sticks{bottom:6%}
+ .fps .stick{--d:68px!important}
+ .fps #shield,.fps #ads,.fps #reload{height:50px;width:50px;font-size:14px}
+ .fps #reload{right:80px;font-size:24px}
+ .fps #shield{top:-63%}
+ .fps #ads{top:-63%}
+}
+#hub #nova{--accent:#ffcd63;background-position:center 39%}
+.fps #overlay[data-screen=menu]{background:linear-gradient(90deg,#06111994,#05121c44);backdrop-filter:blur(1.5px)}
+@media(orientation:landscape) and (min-width:920px) and (min-height:620px){
+ .fps #overlay[data-screen=menu]{justify-content:start;padding-left:8vw}
+ .fps #overlay[data-screen=menu] #panel{border-radius:12px;padding:34px;background:linear-gradient(130deg,#111924de,#172333d9)}
+}
+#hub #nova:before{background:linear-gradient(transparent 8%,#080f1b24 36%,#0b1128ec 90%)}
+
+
 
 
 

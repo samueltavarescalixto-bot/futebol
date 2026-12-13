@@ -27,6 +27,7 @@ export async function POST(req:Request,db:any){
  return send({ok:true})
  }
  const state=JSON.parse(r.state),now=Date.now()
+ if(state.edition!==3)return error('Versão anterior. Crie uma nova sala.')
  const lag=now-(me?r.a:r.b)
  if(!r.guest||state.phase==='done')return send({state,code,me,joined:!!r.guest})
  if(lag<4000)step(state,Math.min(1.25,Math.max(0,now-r.updated)/1000))
@@ -36,4 +37,5 @@ export async function POST(req:Request,db:any){
  }
  return send({retry:true})
 }
+
 

@@ -40,7 +40,7 @@ test('escudo intercepta disparos e a terceira vitória encerra o duelo',()=>{
  for(const i of [0,1])order(g,i,{round:r,buy:{gun:0,mods:[0,0,0,0]}})
  step(g,3)
  const [a,b]=g.players
- a.x=270;b.x=505;a.y=b.y=80
+ a.x=270;b.x=505;a.y=b.y=400
  order(g,0,{round:r,pad:{fire:true}})
  order(g,1,{round:r,pad:{shield:true}})
  step(g,.65)
@@ -52,3 +52,37 @@ test('escudo intercepta disparos e a terceira vitória encerra o duelo',()=>{
  }
  assert.equal(g.phase,'done')
 })
+
+test('faltas colocadas nos cantos podem vencer a barreira e o goleiro em todas as posições', async()=>{
+ const {bot}=await import('../game/physics.js')
+ for(let n=0;n<5;n++){
+ const choices=[-1,1].map(side=>strike(n,{x:side*3.05,c:side*.65,p:78,y:1.8,delay:0},1))
+ assert.ok(choices.some(s=>resolve(n,s,bot(n,s,1,()=>.5)).goal))
+ }
+})
+test('um pênalti forte no canto pode vencer o goleiro, um chute central é defensável',async()=>{
+ const {bot}=await import('../game/physics.js')
+ for(const x of [0,3.2]){
+ const kick={x,y:1,p:72,c:0,delay:0}
+ assert.equal(resolve(10,kick,bot(10,kick,1,()=>.3)).goal,x!==0)
+ }
+})
+test('visão inicial, munição e bloqueios nos dois mapas',()=>{
+ for(const r of [0,1]){
+ const g=arena();g.round=r
+ for(const i of [0,1])order(g,i,{round:r,buy:{gun:2,mods:[0,0,0,0]}})
+ step(g,3)
+ const [a,b]=g.players
+ assert.equal(b.a,Math.PI)
+ order(g,1,{round:r,pad:{fire:true}})
+ step(g,.1)
+ assert.equal(b.ammo,4);assert.ok(a.life<100)
+ const before=a.life
+ a.y=b.y=r?150:160
+ step(g,1.2)
+ assert.equal(a.life,before)
+ order(g,1,{round:r,pad:{reload:true}})
+ step(g,2.25);assert.equal(b.ammo,5)
+ }
+})
+
