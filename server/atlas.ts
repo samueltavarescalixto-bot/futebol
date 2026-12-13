@@ -1,4 +1,4 @@
-import {newMatch,act} from '../game/dominion.js'
+import {newMatch,advance,dispatch} from '../game/dominion.js'
 const headers={'Cache-Control':'no-store','Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST,OPTIONS'}
 export function OPTIONS(){return new Response(null,{headers,status:204})}
 const send=(data:object)=>Response.json(data,{headers})
@@ -14,34 +14,47 @@ export async function POST(req:Request,db:any){
  }
  if(!/^[A-Z2-9]{6}$/.test(code))return error('Confira o código de seis caracteres.')
  const read=()=>db.prepare('SELECT * FROM atlas WHERE code=? AND updated>=?').bind(code,expiry).first()
- if(op==='join')await db.prepare('UPDATE atlas SET guest=?,version=version+1,updated=? WHERE code=? AND guest IS NULL AND host<>? AND updated>=?').bind(key,now,code,key,expiry).run()
- let row=await read()
+
+ if(op==='join')await db.prepare('UPDATE atlas SET guest=?,state=?,version=version+1,updated=? WHERE code=? AND guest IS NULL AND host<>? AND updated>=?').bind(key,JSON.stringify(newMatch(now+3500)),now,code,key,expiry).run()
+ for(let attempt=0;attempt<6;attempt++){
+ const row=await read()
  if(!row)return error('Sala encerrada ou código incorreto.')
  const me=key===row.host?0:key===row.guest?1:-1
- if(me<0)return error('Sala cheia. Já existem dois comandantes.')
+ if(me<0)return error('Sala cheia. Já existem dois jogadores.')
  if(op==='cancel'&&me===0&&!row.guest){
  await db.prepare('DELETE FROM atlas WHERE code=? AND guest IS NULL').bind(code).run()
  return send({closed:true})
  }
- if(op==='poll'&&data.version===row.version)return send({unchanged:true})
- if(row.guest&&data.version===row.version&&['play','again'].includes(op)){
  let state=JSON.parse(row.state)
- if(op==='again'){
- if(state.won===-1)return error('Partida em andamento.')
- state.votes??=[false,false];state.votes[me]=true
- if(state.votes.every(Boolean))state=newMatch(1-state.first)
- }else{
- if(state.turn!==me)return error('Aguarde seu turno.')
- if(!action||typeof action!=='object')return error('Ordem inválida.')
- const {kind,from,to,num,branch}=action
- if([from,to,num,branch].some(n=>n!=null&&!Number.isInteger(n)))return error('Ordem inválida.')
- const msg=act(state,{kind,from,to,num,branch})
- if(msg)return error(msg)
+ if(state.edition!==5)return error('Versão anterior. Crie outra sala.')
+ const time=Date.now()
+ let dirty=!!row.guest&&time-row.updated>60000
+ if(row.guest){
+ advance(state,time)
+ if(data.round===state.round){
+ if(op==='leave'&&state.won===-1){
+ state.won=1-me;state.reason='Desistência';dirty=true
  }
- await db.prepare('UPDATE atlas SET version=version+1,state=?,updated=? WHERE code=? AND version=?').bind(JSON.stringify(state),now,code,data.version).run()
- row=await read()
- if(!row)return error('Sala encerrada.')
+ if(op==='again'&&state.won!==-1&&!state.votes[me]){
+ state.votes[me]=true
+ if(state.votes.every(Boolean))state=newMatch(time+3500,state.round+1)
+ dirty=true
  }
- return send({code,me,ready:!!row.guest,version:row.version,state:JSON.parse(row.state)})
+ if(op==='play'&&state.won===-1&&action&&typeof action.id==='string'&&/^[a-f0-9]{16}$/.test(action.id)&&!state.ids[me].includes(action.id)){
+ if(dispatch(state,me,action.from,action.to)){
+ state.ids[me].push(action.id)
+ if(state.ids[me].length>20)state.ids[me].shift()
+ dirty=true
+ }
+ }
+ }
+ }
+ if(dirty){
+ const r=await db.prepare('UPDATE atlas SET version=version+1,state=?,updated=? WHERE code=? AND version=?').bind(JSON.stringify(state),time,code,row.version).run()
+ if(!r.meta.changes)continue
+ }
+ return send({code,me,ready:!!row.guest,state,time})
+ }
+ return send({retry:true})
 }
 
